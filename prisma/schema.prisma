@@ -1,0 +1,63 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Post {
+  id        String   @id @default(cuid())
+  title     String
+  slug      String   @unique
+  date      String
+  category  String
+  content   String
+  published Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model CompanyInfo {
+  id    String @id @default(cuid())
+  key   String @unique
+  value String
+  order Int    @default(0)
+}
+
+model CompanyHistory {
+  id    String @id @default(cuid())
+  year  String
+  event String
+  order Int    @default(0)
+}
+
+model Service {
+  id          String @id @default(cuid())
+  title       String
+  description String
+  image       String
+  order       Int    @default(0)
+}
+
+model ContactSubmission {
+  id        String   @id @default(cuid())
+  name      String
+  furigana  String?
+  email     String
+  phone     String?
+  category  String?
+  message   String
+  isRead    Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
