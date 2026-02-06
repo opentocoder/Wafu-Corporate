@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* ===== 和色 (Wairo) Color Palette ===== */
+:root {
+  --color-kinari: #FBFAF5;
+  --color-sumi: #595857;
+  --color-shu: #EB6101;
+  --color-ai: #165E83;
+  --color-kin: #E6B422;
+  --color-tetsukon: #17184B;
+  --color-matcha: #C5C56A;
+  --color-sakura: #FEF4F4;
+  --color-shironeri: #F3F3F2;
+  --color-oitake: #769164;
+}
+
+/* ===== Tailwind v4 Theme ===== */
+@theme inline {
+  --color-kinari: var(--color-kinari);
+  --color-sumi: var(--color-sumi);
+  --color-shu: var(--color-shu);
+  --color-ai: var(--color-ai);
+  --color-kin: var(--color-kin);
+  --color-tetsukon: var(--color-tetsukon);
+  --color-matcha: var(--color-matcha);
+  --color-sakura: var(--color-sakura);
+  --color-shironeri: var(--color-shironeri);
+  --color-oitake: var(--color-oitake);
+
+  --font-serif: var(--font-noto-serif-jp), "Yu Mincho", "游明朝", "Hiragino Mincho ProN", serif;
+  --font-mincho: var(--font-shippori-mincho), var(--font-noto-serif-jp), "Yu Mincho", serif;
+}
+
+/* ===== Base Styles ===== */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-kinari);
+  color: var(--color-sumi);
+  font-family: var(--font-serif);
+  letter-spacing: 0.05em;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== Vertical Writing (縦書き) ===== */
+.writing-vertical-rl {
+  writing-mode: vertical-rl;
+  -webkit-writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.writing-vertical-upright {
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+}
+
+/* Mobile: switch to horizontal */
+@media (max-width: 768px) {
+  .writing-vertical-rl-responsive {
+    writing-mode: horizontal-tb;
+    text-orientation: initial;
+  }
+}
+
+/* ===== Decorative Elements ===== */
+
+/* Gold separator line */
+.gold-separator {
+  width: 1px;
+  height: 80px;
+  background: linear-gradient(to bottom, transparent, var(--color-kin), transparent);
+  margin: 3rem auto;
+}
+
+/* Horizontal gold line */
+.gold-line {
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--color-kin), transparent);
+  margin: 2rem 0;
+}
+
+/* Washi paper texture background */
+.washi-bg {
+  background-color: var(--color-kinari);
+  background-image:
+    radial-gradient(ellipse at 20% 50%, rgba(89, 88, 87, 0.03) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 20%, rgba(89, 88, 87, 0.02) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 80%, rgba(89, 88, 87, 0.02) 0%, transparent 50%);
+}
+
+/* Koshi (格子) lattice pattern */
+.koshi-pattern {
+  background-image:
+    linear-gradient(to right, rgba(89, 88, 87, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(89, 88, 87, 0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ===== Typography Utilities ===== */
+.font-mincho {
+  font-family: var(--font-mincho);
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ===== Selection Style ===== */
+::selection {
+  background-color: rgba(235, 97, 1, 0.15);
+  color: var(--color-sumi);
+}
+
+/* ===== Scrollbar (subtle) ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-kinari);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(89, 88, 87, 0.3);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(89, 88, 87, 0.5);
+}
