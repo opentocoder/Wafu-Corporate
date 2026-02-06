@@ -2,9 +2,9 @@
 
 ## 当前状态
 
-- **当前阶段**: Phase 10 - 投稿管理 CRUD
-- **当前任务**: 10.1 投稿 CRUD
-- **总体进度**: 69% (Phase 1-9 完成, Phase 10-13 待开始)
+- **当前阶段**: Phase 11 - 会社情報 + お問い合わせ
+- **当前任务**: 11.1 会社情報管理
+- **总体进度**: 77% (Phase 1-10 完成, Phase 11-13 待开始)
 
 ---
 
@@ -89,11 +89,11 @@
 |----|------|------|----------|
 | 9.1 | Admin Layout + Dashboard | ✅ 已完成 | 2026-02-06 14:50 |
 
-### Phase 10: 投稿管理 CRUD (0/1)
+### Phase 10: 投稿管理 CRUD (1/1) ✅
 
 | ID | 任务 | 状态 | 完成时间 |
 |----|------|------|----------|
-| 10.1 | 投稿 CRUD | ⏳ 待开始 | - |
+| 10.1 | 投稿 CRUD | ✅ 已完成 | 2026-02-06 15:05 |
 
 ### Phase 11: 会社情報 + お問い合わせ (0/2)
 
@@ -129,6 +129,7 @@
 
 | 日期 | 更新内容 |
 |------|----------|
+| 2026-02-06 15:05 | Phase 10 完成: 投稿 CRUD (一覧/新規/編集/削除) + Server Actions |
 | 2026-02-06 14:50 | Phase 9 完成: Admin layout (sidebar+header) + dashboard with DB stats |
 | 2026-02-06 14:35 | Phase 8 完成: Auth.js v5 + Credentials + middleware + login page |
 | 2026-02-06 14:20 | Phase 7 完成: Prisma v7 + SQLite + adapter + seed data |
