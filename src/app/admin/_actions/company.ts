@@ -6,14 +6,18 @@ import { revalidatePath } from "next/cache";
 export async function updateCompanyInfo(formData: FormData) {
   const entries = Array.from(formData.entries());
 
-  for (const [key, value] of entries) {
-    if (key.startsWith("info-")) {
-      const infoKey = key.replace("info-", "");
-      await prisma.companyInfo.update({
-        where: { key: infoKey },
-        data: { value: value as string },
-      });
+  try {
+    for (const [key, value] of entries) {
+      if (key.startsWith("info-")) {
+        const infoKey = key.replace("info-", "");
+        await prisma.companyInfo.update({
+          where: { key: infoKey },
+          data: { value: value as string },
+        });
+      }
     }
+  } catch {
+    return { error: "会社情報の更新に失敗しました。" };
   }
 
   revalidatePath("/admin/company");
@@ -24,14 +28,18 @@ export async function updateCompanyHistory(formData: FormData) {
   const years = formData.getAll("year") as string[];
   const events = formData.getAll("event") as string[];
 
-  await prisma.companyHistory.deleteMany();
+  try {
+    await prisma.companyHistory.deleteMany();
 
-  for (let i = 0; i < years.length; i++) {
-    if (years[i] && events[i]) {
-      await prisma.companyHistory.create({
-        data: { year: years[i], event: events[i], order: i },
-      });
+    for (let i = 0; i < years.length; i++) {
+      if (years[i] && events[i]) {
+        await prisma.companyHistory.create({
+          data: { year: years[i], event: events[i], order: i },
+        });
+      }
     }
+  } catch {
+    return { error: "沿革の更新に失敗しました。" };
   }
 
   revalidatePath("/admin/company");

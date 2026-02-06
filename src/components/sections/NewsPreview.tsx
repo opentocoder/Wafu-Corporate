@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import Link from "next/link";
 import { motion, useInView } from "framer-motion";
-import { newsItems } from "@/lib/news";
 
 const categoryColors: Record<string, string> = {
   "お知らせ": "bg-ai/10 text-ai",
@@ -11,7 +10,9 @@ const categoryColors: Record<string, string> = {
   "メディア": "bg-oitake/10 text-oitake",
 };
 
-export function NewsPreview() {
+type Post = { slug: string; title: string; date: string; category: string };
+
+export function NewsPreview({ posts }: { posts: Post[] }) {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
@@ -33,7 +34,7 @@ export function NewsPreview() {
 
         {/* News List */}
         <div className="space-y-0">
-          {newsItems.slice(0, 4).map((item, i) => (
+          {posts.slice(0, 4).map((item, i) => (
             <motion.div
               key={item.slug}
               initial={{ opacity: 0, y: 20 }}

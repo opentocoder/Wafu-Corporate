@@ -14,7 +14,11 @@ export async function createPost(formData: FormData) {
     published: formData.get("published") === "on",
   };
 
-  await prisma.post.create({ data });
+  try {
+    await prisma.post.create({ data });
+  } catch {
+    return { error: "投稿の作成に失敗しました。" };
+  }
   revalidatePath("/admin/posts");
   revalidatePath("/news");
   redirect("/admin/posts");
@@ -30,14 +34,22 @@ export async function updatePost(id: string, formData: FormData) {
     published: formData.get("published") === "on",
   };
 
-  await prisma.post.update({ where: { id }, data });
+  try {
+    await prisma.post.update({ where: { id }, data });
+  } catch {
+    return { error: "投稿の更新に失敗しました。" };
+  }
   revalidatePath("/admin/posts");
   revalidatePath("/news");
   redirect("/admin/posts");
 }
 
 export async function deletePost(id: string) {
-  await prisma.post.delete({ where: { id } });
+  try {
+    await prisma.post.delete({ where: { id } });
+  } catch {
+    return { error: "投稿の削除に失敗しました。" };
+  }
   revalidatePath("/admin/posts");
   revalidatePath("/news");
   redirect("/admin/posts");

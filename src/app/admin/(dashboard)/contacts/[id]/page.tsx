@@ -18,11 +18,15 @@ export default async function ContactDetailPage({ params }: Props) {
     await markAsRead(id);
   }
 
-  const toggleAction = contact.isRead
-    ? markAsUnread.bind(null, id)
-    : markAsRead.bind(null, id);
+  const toggleAction = async () => {
+    "use server";
+    contact.isRead ? await markAsUnread(id) : await markAsRead(id);
+  };
 
-  const deleteAction = deleteContact.bind(null, id);
+  const deleteAction = async () => {
+    "use server";
+    await deleteContact(id);
+  };
 
   return (
     <div>

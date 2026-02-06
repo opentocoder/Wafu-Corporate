@@ -2,11 +2,13 @@
 
 import { useState, useRef, type FormEvent } from "react";
 import { motion, useInView } from "framer-motion";
+import { submitContact } from "./_actions/submit";
 
 export default function ContactPage() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
   const validate = (form: FormData) => {
@@ -19,7 +21,7 @@ export default function ContactPage() {
     return errs;
   };
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = new FormData(e.currentTarget);
     const errs = validate(form);
@@ -28,6 +30,13 @@ export default function ContactPage() {
       return;
     }
     setErrors({});
+    setIsSubmitting(true);
+    const result = await submitContact(form);
+    setIsSubmitting(false);
+    if (result.error) {
+      setErrors({ form: result.error });
+      return;
+    }
     setIsSubmitted(true);
   };
 
@@ -70,6 +79,10 @@ export default function ContactPage() {
           className="mx-auto max-w-xl px-6 lg:px-8"
         >
           <form onSubmit={handleSubmit} className="space-y-8" noValidate>
+            {errors.form && (
+              <p className="text-center text-xs text-shu">{errors.form}</p>
+            )}
+
             {/* Name */}
             <div>
               <label className="mb-2 block text-xs tracking-[0.15em] text-sumi/60">
@@ -149,9 +162,10 @@ export default function ContactPage() {
             <div className="pt-4 text-center">
               <button
                 type="submit"
-                className="inline-block bg-shu px-12 py-3 text-xs tracking-[0.3em] text-shironeri transition-colors hover:bg-shu/80"
+                disabled={isSubmitting}
+                className="inline-block bg-shu px-12 py-3 text-xs tracking-[0.3em] text-shironeri transition-colors hover:bg-shu/80 disabled:opacity-50"
               >
-                送信する
+                {isSubmitting ? "送信中..." : "送信する"}
               </button>
             </div>
           </form>

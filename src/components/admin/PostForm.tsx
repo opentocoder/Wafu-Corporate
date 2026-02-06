@@ -5,7 +5,7 @@ import type { Post } from "@/generated/prisma/client";
 
 type Props = {
   post?: Pick<Post, "id" | "title" | "slug" | "date" | "category" | "content" | "published">;
-  action: (formData: FormData) => Promise<void>;
+  action: (formData: FormData) => Promise<void | { error: string }>;
 };
 
 export function PostForm({ post, action }: Props) {
