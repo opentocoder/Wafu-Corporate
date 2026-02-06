@@ -1,9 +1,12 @@
 "use server";
 
+import { auth } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 
 export async function updateCompanyInfo(formData: FormData) {
+  const session = await auth();
+  if (!session?.user) throw new Error("Unauthorized");
   const entries = Array.from(formData.entries());
 
   try {
@@ -25,6 +28,9 @@ export async function updateCompanyInfo(formData: FormData) {
 }
 
 export async function updateCompanyHistory(formData: FormData) {
+  const session = await auth();
+  if (!session?.user) throw new Error("Unauthorized");
+
   const years = formData.getAll("year") as string[];
   const events = formData.getAll("event") as string[];
 

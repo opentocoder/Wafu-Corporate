@@ -11,6 +11,10 @@ export async function submitContact(formData: FormData) {
     return { error: "必須項目を入力してください。" };
   }
 
+  if (name.length > 100 || email.length > 254 || message.length > 5000) {
+    return { error: "入力内容が長すぎます。" };
+  }
+
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return { error: "正しいメールアドレスを入力してください。" };
   }
