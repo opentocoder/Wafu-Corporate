@@ -185,4 +185,162 @@
 
 ---
 
-*任务计划 v1.0 - 2026-02-06 | FR 覆盖: FR-001~FR-011, NFR-001~NFR-004*
+## Phase 6: Route Group 重构 [FR-CMS-001]
+
+### 6.1 Route Group 分离
+- **描述**: 将公共页面移入 `(public)` route group，隔离 admin 布局
+  - git mv: page.tsx, about/, news/, access/, contact/, robots.ts, sitemap.ts → `(public)/`
+  - 创建 `(public)/layout.tsx`: 提取 SmoothScroll/Header/Footer/JSON-LD
+  - 简化 `layout.tsx`: 只保留 html/body/fonts/globals.css/metadata
+- **Actor**: 系统架构
+- **Priority**: P1
+- **依赖**: Phase 5 完成
+- **子功能**:
+  - 7 个文件/目录 git mv 到 (public)/
+  - 创建 (public)/layout.tsx 包含 SmoothScroll+Header+Footer+JSON-LD
+  - 简化根 layout.tsx 为 html/body/fonts/globals.css
+  - 所有公共页面 URL 不变
+- **验收标准**: 所有公共页面渲染一致，`npm run build` 通过
+
+---
+
+## Phase 7: 数据库 + Prisma [FR-CMS-002]
+
+### 7.1 Prisma + SQLite 初始化
+- **描述**: 安装 Prisma, 创建 schema, seed 数据
+- **Actor**: Admin
+- **Priority**: P1
+- **依赖**: 6.1
+- **子功能**:
+  - 安装 prisma, @prisma/client, bcryptjs, @types/bcryptjs, tsx
+  - 创建 .env (DATABASE_URL="file:./dev.db", AUTH_SECRET)
+  - 创建 prisma/schema.prisma (User, Post, CompanyInfo, CompanyHistory, Service, ContactSubmission)
+  - 创建 src/lib/prisma.ts (Prisma client singleton)
+  - 创建 prisma/seed.ts (迁移硬编码 news/company/services + admin 用户 bcrypt)
+  - package.json 添加 prisma.seed 配置
+  - 运行 prisma db push + prisma db seed
+- **验收标准**: prisma studio 显示所有 seeded 数据
+
+---
+
+## Phase 8: 认证系统 [FR-CMS-003]
+
+### 8.1 Auth.js 配置
+- **描述**: NextAuth v5 + Credentials provider + middleware 保护
+- **Actor**: Admin
+- **Priority**: P1
+- **依赖**: 7.1
+- **子功能**:
+  - 安装 next-auth@beta, @auth/prisma-adapter
+  - 创建 src/lib/auth.ts (Credentials provider, bcrypt 验证, JWT sessions)
+  - 创建 src/app/api/auth/[...nextauth]/route.ts
+  - 创建 src/middleware.ts (matcher: /admin/:path*, 排除 /admin/login)
+  - 创建 src/app/admin/login/layout.tsx (独立布局无 sidebar)
+  - 创建 src/app/admin/login/page.tsx (和風登录表单: email/password)
+  - 创建 src/app/admin/_actions/auth.ts (login/logout Server Actions)
+- **验收标准**: /admin 重定向到登录, admin@example.co.jp/admin123 登录成功, 公共页面不受影响
+
+---
+
+## Phase 9: Admin 布局 + 仪表盘 [FR-CMS-004]
+
+### 9.1 Admin Layout + Dashboard
+- **描述**: Admin 专属布局 + 仪表盘统计
+- **Actor**: Admin
+- **Priority**: P1
+- **依赖**: 8.1
+- **子功能**:
+  - 创建 src/app/admin/layout.tsx (tetsukon sidebar + kinari content area)
+  - 创建 src/components/admin/Sidebar.tsx (ダッシュボード/投稿管理/会社情報/お問い合わせ)
+  - 创建 src/components/admin/AdminHeader.tsx (用户名 + ログアウト)
+  - 创建 src/app/admin/page.tsx (投稿数/未読問い合わせ数/最近項目)
+- **验收标准**: 登录后看到仪表盘, sidebar 导航可用, ログアウト可用
+
+---
+
+## Phase 10: 投稿管理 CRUD [FR-CMS-005]
+
+### 10.1 投稿 CRUD
+- **描述**: 投稿的完整 CRUD 管理
+- **Actor**: Admin
+- **Priority**: P1
+- **依赖**: 9.1
+- **子功能**:
+  - 创建 src/app/admin/_actions/posts.ts (createPost, updatePost, deletePost)
+  - 创建 src/components/admin/PostForm.tsx (title/slug/date/category/content/published)
+  - 创建 src/components/admin/DeleteButton.tsx (确认删除 client component)
+  - 创建 src/app/admin/posts/page.tsx (投稿一覧表)
+  - 创建 src/app/admin/posts/new/page.tsx (新規投稿)
+  - 创建 src/app/admin/posts/[id]/edit/page.tsx (投稿編集)
+- **验收标准**: 完整 CRUD 循环 (新規→一覧→編集→削除)
+
+---
+
+## Phase 11: 会社情報 + お問い合わせ管理 [FR-CMS-006/007]
+
+### 11.1 会社情報管理
+- **描述**: 公司信息和沿革的管理界面
+- **Actor**: Admin
+- **Priority**: P2
+- **依赖**: 9.1
+- **子功能**:
+  - 创建 src/app/admin/_actions/company.ts (updateCompanyInfo, updateCompanyHistory)
+  - 创建 src/components/admin/CompanyInfoForm.tsx (inline key-value 编辑)
+  - 创建 src/components/admin/CompanyHistoryForm.tsx (可增删列表)
+  - 创建 src/app/admin/company/page.tsx (会社情報+沿革编辑器)
+- **验收标准**: 编辑后 /about 页面反映变更
+
+### 11.2 お問い合わせ管理
+- **描述**: 联系表单提交的查看和管理
+- **Actor**: Admin
+- **Priority**: P2
+- **依赖**: 9.1
+- **子功能**:
+  - 创建 src/app/admin/_actions/contacts.ts (markAsRead, deleteContact)
+  - 创建 src/app/admin/contacts/page.tsx (一覧: 既読/未読表示)
+  - 创建 src/app/admin/contacts/[id]/page.tsx (詳細表示)
+- **验收标准**: 查看/管理お問い合わせ, 既読/未読切换
+
+---
+
+## Phase 12: 公共面 DB 集成 [FR-CMS-008]
+
+### 12.1 公共页面数据库集成
+- **描述**: 替换硬编码数据为 Prisma 查询，保持动画不变
+- **Actor**: Visitor
+- **Priority**: P1
+- **依赖**: 11.1, 11.2
+- **子功能**:
+  - 创建 src/app/(public)/contact/_actions/submit.ts (公共表单 Server Action)
+  - news/page.tsx → Server Component + Client child
+  - news/[slug]/page.tsx → Prisma 查询替代 import
+  - about/page.tsx → Server Component + client child
+  - NewsPreview.tsx 接受 posts prop
+  - Services.tsx 接受 services prop
+  - 首页 page.tsx 使用 Server wrapper
+  - robots.ts 添加 /admin disallow
+  - sitemap.ts 动态 slugs from DB
+  - 删除 src/lib/news.ts
+- **验收标准**: 公共页面外观完全一致, contact 表单存 DB, admin 可看提交
+
+---
+
+## Phase 13: 构建验证 + 最终打磨
+
+### 13.1 构建与运行时验证
+- **描述**: 全面验证 + 错误处理 + loading 状态
+- **Actor**: 全部
+- **Priority**: P1
+- **依赖**: 12.1
+- **子功能**:
+  - npm run build 通过所有路由
+  - dev server 无 Runtime Error
+  - 所有公共页面 HTTP 200
+  - admin 登录流程完整
+  - Server Actions 错误处理 (try/catch + revalidatePath)
+  - useFormStatus loading 状态
+- **验收标准**: L4 验证通过 (Build + Server + Pages + Features)
+
+---
+
+*任务计划 v2.0 - 2026-02-06 | Phase 1-5: 静态官网 | Phase 6-13: CMS + Auth + Admin*
