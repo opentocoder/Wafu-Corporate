@@ -2,9 +2,9 @@
 
 ## 当前状态
 
-- **当前阶段**: Phase 9 - Admin 布局 + 仪表盘
-- **当前任务**: 9.1 Admin Layout + Dashboard
-- **总体进度**: 62% (Phase 1-8 完成, Phase 9-13 待开始)
+- **当前阶段**: Phase 10 - 投稿管理 CRUD
+- **当前任务**: 10.1 投稿 CRUD
+- **总体进度**: 69% (Phase 1-9 完成, Phase 10-13 待开始)
 
 ---
 
@@ -83,11 +83,11 @@
 |----|------|------|----------|
 | 8.1 | Auth.js 配置 | ✅ 已完成 | 2026-02-06 14:35 |
 
-### Phase 9: Admin 布局 + 仪表盘 (0/1)
+### Phase 9: Admin 布局 + 仪表盘 (1/1) ✅
 
 | ID | 任务 | 状态 | 完成时间 |
 |----|------|------|----------|
-| 9.1 | Admin Layout + Dashboard | ⏳ 待开始 | - |
+| 9.1 | Admin Layout + Dashboard | ✅ 已完成 | 2026-02-06 14:50 |
 
 ### Phase 10: 投稿管理 CRUD (0/1)
 
@@ -129,6 +129,7 @@
 
 | 日期 | 更新内容 |
 |------|----------|
+| 2026-02-06 14:50 | Phase 9 完成: Admin layout (sidebar+header) + dashboard with DB stats |
 | 2026-02-06 14:35 | Phase 8 完成: Auth.js v5 + Credentials + middleware + login page |
 | 2026-02-06 14:20 | Phase 7 完成: Prisma v7 + SQLite + adapter + seed data |
 | 2026-02-06 14:00 | Phase 6 完成: Route Group (public) 分離、build+全路由200確認 |
