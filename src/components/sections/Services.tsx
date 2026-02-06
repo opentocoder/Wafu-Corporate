@@ -38,7 +38,7 @@ const services = [
 
 export function Services() {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.2 });
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
     <section id="services" ref={ref} className="bg-shironeri py-24 md:py-32 lg:py-40">

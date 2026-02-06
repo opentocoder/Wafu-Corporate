@@ -29,9 +29,9 @@ export default function AboutPage() {
   const infoRef = useRef(null);
   const historyRef = useRef(null);
   const messageRef = useRef(null);
-  const infoInView = useInView(infoRef, { once: true, amount: 0.2 });
-  const historyInView = useInView(historyRef, { once: true, amount: 0.2 });
-  const messageInView = useInView(messageRef, { once: true, amount: 0.3 });
+  const infoInView = useInView(infoRef, { once: true, margin: "-100px" });
+  const historyInView = useInView(historyRef, { once: true, margin: "-100px" });
+  const messageInView = useInView(messageRef, { once: true, margin: "-80px" });
 
   return (
     <div className="pt-20">
