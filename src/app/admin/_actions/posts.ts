@@ -5,6 +5,8 @@ import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+const CUID_REGEX = /^c[a-z0-9]{24}$/;
+
 export async function createPost(formData: FormData) {
   const session = await auth();
   if (!session?.user) throw new Error("Unauthorized");
@@ -39,6 +41,7 @@ export async function createPost(formData: FormData) {
 export async function updatePost(id: string, formData: FormData) {
   const session = await auth();
   if (!session?.user) throw new Error("Unauthorized");
+  if (!CUID_REGEX.test(id)) return { error: "不正なIDです。" };
 
   const title = (formData.get("title") as string)?.trim();
   const slug = (formData.get("slug") as string)?.trim();
@@ -70,6 +73,7 @@ export async function updatePost(id: string, formData: FormData) {
 export async function deletePost(id: string) {
   const session = await auth();
   if (!session?.user) throw new Error("Unauthorized");
+  if (!CUID_REGEX.test(id)) return { error: "不正なIDです。" };
 
   try {
     await prisma.post.delete({ where: { id } });

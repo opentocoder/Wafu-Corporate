@@ -18,9 +18,11 @@ export default async function ContactDetailPage({ params }: Props) {
     await markAsRead(id);
   }
 
+  // After auto-markAsRead, the contact is always in "read" state,
+  // so toggle should always mark as unread on first click
   const toggleAction = async () => {
     "use server";
-    contact.isRead ? await markAsUnread(id) : await markAsRead(id);
+    await markAsUnread(id);
   };
 
   const deleteAction = async () => {
@@ -90,7 +92,7 @@ export default async function ContactDetailPage({ params }: Props) {
               type="submit"
               className="border border-sumi/20 px-4 py-2 text-xs tracking-wider text-sumi/60 hover:bg-sumi/5"
             >
-              {contact.isRead ? "未読にする" : "既読にする"}
+              未読にする
             </button>
           </form>
           <form action={deleteAction}>

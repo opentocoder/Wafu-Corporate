@@ -39,7 +39,7 @@ export function Services({ services }: { services: ServiceItem[] }) {
               <div className="aspect-[4/3] overflow-hidden">
                 <div
                   className="h-full w-full bg-cover bg-center transition-transform duration-700 group-hover:scale-105"
-                  style={{ backgroundImage: `url('${service.image}')` }}
+                  style={{ backgroundImage: /^https?:\/\//.test(service.image) ? `url('${service.image.replace(/['"\\()]/g, "")}')` : undefined }}
                 />
               </div>
 

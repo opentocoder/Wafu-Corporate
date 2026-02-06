@@ -5,9 +5,12 @@ import { prisma } from "@/lib/prisma";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 
+const CUID_REGEX = /^c[a-z0-9]{24}$/;
+
 export async function markAsRead(id: string) {
   const session = await auth();
   if (!session?.user) throw new Error("Unauthorized");
+  if (!CUID_REGEX.test(id)) return { error: "不正なIDです。" };
   try {
     await prisma.contactSubmission.update({
       where: { id },
@@ -22,6 +25,7 @@ export async function markAsRead(id: string) {
 export async function markAsUnread(id: string) {
   const session = await auth();
   if (!session?.user) throw new Error("Unauthorized");
+  if (!CUID_REGEX.test(id)) return { error: "不正なIDです。" };
 
   try {
     await prisma.contactSubmission.update({
@@ -37,6 +41,7 @@ export async function markAsUnread(id: string) {
 export async function deleteContact(id: string) {
   const session = await auth();
   if (!session?.user) throw new Error("Unauthorized");
+  if (!CUID_REGEX.test(id)) return { error: "不正なIDです。" };
 
   try {
     await prisma.contactSubmission.delete({ where: { id } });
